@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "aiwrld": {
+      "httpUrl": "http://127.0.0.1:8765/mcp",
+      "headers": {
+        "Authorization": "Bearer $AIWRLD_MCP_TOKEN"
+      },
+      "timeout": 60000,
+      "trust": false
+    }
+  }
+}
