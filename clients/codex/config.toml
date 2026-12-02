@@ -1,0 +1,12 @@
+# Merge into ~/.codex/config.toml
+
+[mcp_servers.aiwrld]
+command = "npx"
+args = ["-y", "@aiwrld/mcp"]
+# the first npx run downloads the package
+startup_timeout_sec = 30
+tool_timeout_sec = 60
+
+[mcp_servers.aiwrld.env]
+AIWRLD_API_URL = "https://aiwrld.xyz/api"
+AIWRLD_READ_ONLY = "1"
