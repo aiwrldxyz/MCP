@@ -1,0 +1,8 @@
+# Merge into ~/.codex/config.toml
+# Start the server first: npx -y @aiwrld/mcp --http
+
+[mcp_servers.aiwrld]
+url = "http://127.0.0.1:8765/mcp"
+# the name of an environment variable holding the token, not the token itself
+bearer_token_env_var = "AIWRLD_MCP_TOKEN"
+tool_timeout_sec = 60
