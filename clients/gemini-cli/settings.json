@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "aiwrld": {
+      "command": "npx",
+      "args": ["-y", "@aiwrld/mcp"],
+      "env": {
+        "AIWRLD_API_URL": "https://aiwrld.xyz/api",
+        "AIWRLD_READ_ONLY": "1"
+      },
+      "timeout": 60000,
+      "trust": false
+    }
+  }
+}
