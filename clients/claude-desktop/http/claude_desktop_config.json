@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "aiwrld": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "http://127.0.0.1:8765/mcp",
+        "--header",
+        "Authorization:${AIWRLD_AUTH_HEADER}"
+      ],
+      "env": {
+        "AIWRLD_AUTH_HEADER": "Bearer paste-the-token-you-started-the-server-with"
+      }
+    }
+  }
+}
