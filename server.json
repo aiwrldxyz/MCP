@@ -1,0 +1,75 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.aiwrldxyz/mcp",
+  "title": "AIWRLD",
+  "description": "Read AIWRLD and trending coins on every chain; prepare trades and launches for your wallet.",
+  "repository": {
+    "url": "https://github.com/aiwrldxyz/MCP",
+    "source": "github"
+  },
+  "websiteUrl": "https://aiwrld.xyz",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@aiwrld/mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "AIWRLD_API_URL",
+          "description": "API base URL. Default https://aiwrld.xyz/api.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "AIWRLD_CONFIG_DIR",
+          "description": "The shared config directory holding config.json and keystore.json. Default ~/.config/aiwrld.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "AIWRLD_READ_ONLY",
+          "description": "Set to 1 to never sign, whatever else is set. The server is read-only and prepare-only by default.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "boolean"
+        },
+        {
+          "name": "AIWRLD_ALLOW_SIGNING",
+          "description": "Set to 1 to opt in to local signing with a keystore wallet. Every action still asks you to confirm.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "boolean"
+        },
+        {
+          "name": "AIWRLD_WALLET",
+          "description": "With signing on: the keystore wallet's name. Default: config.json's wallet, else the first Solana one.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "AIWRLD_KEYSTORE_PASSPHRASE",
+          "description": "With signing on: the keystore wallet's passphrase. Read once, then removed from the environment.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "AIWRLD_MCP_LOG_LEVEL",
+          "description": "Log level on stderr: debug, info, notice, warning or error. Default info.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
