@@ -1,0 +1,75 @@
+{
+  "name": "@aiwrld/mcp",
+  "version": "0.1.0",
+  "description": "The official Model Context Protocol server for AIWRLD ($AIWRLD): read coins (launched here or trending anywhere), burns, wallets and perps markets on every chain, and prepare trades and launches for your own wallet to sign.",
+  "license": "MIT",
+  "author": "AIWRLD",
+  "type": "module",
+  "homepage": "https://aiwrld.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiwrldxyz/MCP.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aiwrldxyz/MCP/issues"
+  },
+  "mcpName": "io.github.aiwrldxyz/mcp",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "aiwrld",
+    "launchpad",
+    "memecoin",
+    "solana",
+    "evm",
+    "bonding-curve",
+    "perps"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "aiwrld-mcp": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json && node scripts/chmod-bin.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "node dist/cli.js",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/cli.js",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@aiwrld/data": "file:../SDK/data",
+    "@aiwrld/launch": "file:../SDK/launch",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@solana/web3.js": "^1.98.0",
+    "viem": "^2.30.0",
+    "ws": "^8.18.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.18.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
